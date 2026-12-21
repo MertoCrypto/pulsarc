@@ -10,6 +10,7 @@
     "compass:deploy": "bun run ./scripts/compass-deploy.ts",
     "fetch:abi": "bun run ./scripts/fetch-abi.ts",
     "lint": "oxlint --type-aware --quiet src scripts --fix; s=$?; oxlint --quiet --fix .; exit $((s>0?s:$?))",
+    "lint:check": "oxlint --type-aware --quiet src scripts && oxlint --quiet .",
     "typecheck": "tsc --noEmit",
     "test": "bash scripts/test-lib.sh",
     "check": "bash scripts/check.sh",

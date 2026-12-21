@@ -40,17 +40,18 @@ run_step() {
   if [ "${HAVE_TIMEOUT}" -eq 1 ] && { [ "${step_exit}" -eq 124 ] || { [ "${step_exit}" -eq 137 ] && [ "${step_elapsed}" -ge "${STEP_TIMEOUT_SECONDS}" ]; }; }; then
     echo "check: ${step_name} timed out after ${STEP_TIMEOUT_SECONDS}s." >&2
     echo "check: the sandbox is likely busy with another heavy process (forge build, bun install, dev server restart)." >&2
-    echo "check: wait for background work to finish, then re-run: bun run check" >&2
+    echo "check: wait for background work to finish, then re-run: npm run check" >&2
     fail=1
   elif [ "${step_exit}" -eq 137 ]; then
-    echo "check: ${step_name} was killed (exit 137) after ${step_elapsed}s — likely out of memory. Stop other heavy processes and re-run: bun run check" >&2
+    echo "check: ${step_name} was killed (exit 137) after ${step_elapsed}s — likely out of memory. Stop other heavy processes and re-run: npm run check" >&2
     fail=1
   elif [ "${step_exit}" -ne 0 ]; then
     fail=1
   fi
 }
 
-run_step lint bun run lint
-run_step typecheck bun run typecheck
+# lint:check is lint without --fix: a check must not change files.
+run_step lint npm run -s lint:check
+run_step typecheck npm run -s typecheck
 
 exit "${fail}"
