@@ -55,12 +55,13 @@ export function useAppHistoryMainnet(appId: string, timeRange: TimeRange) {
       return { history: EMPTY, metrics: null as AppMetrics | null }
     }
 
+    // oxlint-disable-next-line react/purity -- deliberate: the window ends at the time of this computation
     const now = Date.now()
     const windowMs = RANGE_MS[timeRange]
     const { history, metricsPerApp } = buildHourlyHistory(loaded, [appId], windowMs, now)
     const metrics = metricsPerApp[appId] ?? null
 
-    return { history, metrics: metrics as AppMetrics | null }
+    return { history, metrics: metrics }
   }, [files, appId, timeRange])
 
   return {
@@ -68,7 +69,7 @@ export function useAppHistoryMainnet(appId: string, timeRange: TimeRange) {
     isLoading,
     isError,
     // sample is undefined: hourly files have no raw event/balance data
-    sample: undefined as undefined,
+    sample: undefined,
   }
 }
 
@@ -88,7 +89,7 @@ export function useCompareHistoryMainnet(apps: ArcApp[], timeRange: TimeRange) {
     if (loaded.length === 0 || appIds.length === 0) {
       return {
         history: EMPTY,
-        metrics: {} as Record<string, AppMetrics>,
+        metrics: {},
       }
     }
 
@@ -98,7 +99,7 @@ export function useCompareHistoryMainnet(apps: ArcApp[], timeRange: TimeRange) {
 
     return {
       history: h,
-      metrics: metricsPerApp as Record<string, AppMetrics>,
+      metrics: metricsPerApp,
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [files, appIdsKey, timeRange])

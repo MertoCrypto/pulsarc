@@ -277,6 +277,7 @@ export function AnswerPage() {
                   <YAxis hide width={0} />
                   <Tooltip
                     contentStyle={{ background: '#10213b', border: '1px solid rgba(170,196,234,0.28)', borderRadius: 12, color: '#eaf1fb' }}
+                    // oxlint-disable-next-line typescript/no-base-to-string -- chart labels are strings
                     labelFormatter={v => String(v)}
                     formatter={(v) => [v === null || v === undefined ? '—' : `${new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6 }).format(Number(v))} ${series.unit}`, 'value']}
                   />

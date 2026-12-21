@@ -33,6 +33,7 @@ export function buildUrl(api: string, path: string, params?: Record<string, unkn
   const qs = new URLSearchParams()
   for (const [k, v] of Object.entries(params ?? {})) {
     // Blockscout cursors carry nulls that must be sent back as the literal "null".
+    // oxlint-disable-next-line typescript/no-base-to-string -- query values are primitives (Blockscout cursor fields)
     qs.set(k, v === null || v === undefined ? 'null' : String(v))
   }
   return `${api}${path}${qs.size ? `?${qs}` : ''}`

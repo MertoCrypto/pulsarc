@@ -47,9 +47,9 @@ export function clientFor(net: 'testnet' | 'mainnet') {
     const urls = rpcUrls(net, [NETWORKS[net].rpcUrl], _origin)
     byNetwork[net] = createPublicClient({
       transport: fallback(urls.map(u => http(u, { batch: { wait: 20, batchSize: 100 } }))),
-    }) as ReturnType<typeof makeClient>
+    })
   }
-  return byNetwork[net]!
+  return byNetwork[net]
 }
 
 export function arcClient() {

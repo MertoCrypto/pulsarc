@@ -85,7 +85,7 @@ export function Trends() {
                   </defs>
                   <CartesianGrid vertical={false} stroke="rgba(170,196,234,0.1)" />
                   <XAxis dataKey="label" tick={{ fill: '#8da2c0', fontSize: 10, fontFamily: 'Geist Mono' }} axisLine={false} tickLine={false} minTickGap={24} />
-                  <YAxis tick={{ fill: '#8da2c0', fontSize: 10, fontFamily: 'Geist Mono' }} axisLine={false} tickLine={false} tickFormatter={v => compact(v, 1)} />
+                  <YAxis tick={{ fill: '#8da2c0', fontSize: 10, fontFamily: 'Geist Mono' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => compact(v, 1)} />
                   <Tooltip
                     contentStyle={{ background: '#10213b', border: '1px solid rgba(170,196,234,0.28)', borderRadius: 12, color: '#eaf1fb', fontSize: 12 }}
                     labelStyle={{ color: '#8da2c0' }}

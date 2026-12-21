@@ -12,6 +12,7 @@ export function startSmoothScroll(): () => void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
 
   lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 })
+  // oxlint-disable-next-line typescript/unbound-method -- static method, wired as in the Lenis + ScrollTrigger docs
   lenis.on('scroll', ScrollTrigger.update)
   tick = (t: number) => lenis?.raf(t * 1000)
   gsap.ticker.add(tick)

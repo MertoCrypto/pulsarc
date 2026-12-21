@@ -104,7 +104,7 @@ async function mainnetSnapshot(address: string): Promise<MainnetWalletSnapshot |
     codeRes.status === 'rejected'
   ) {
     // Any RPC failure → throw so React Query marks this entry as error
-    const err =
+    const err: unknown =
       (balRes.status === 'rejected' ? balRes.reason : null) ??
       (nonceRes.status === 'rejected' ? nonceRes.reason : null) ??
       (codeRes.status === 'rejected' ? codeRes.reason : null)

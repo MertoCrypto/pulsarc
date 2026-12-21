@@ -158,8 +158,8 @@ export function useWalletIndex(
     return { state: 'not-found', meta, record: null, summary: null, apps: null }
   }
 
-  const shardData = shardQuery.data as Record<string, WalletRecord>
-  const lookupKey = address!.toLowerCase()
+  const shardData = shardQuery.data
+  const lookupKey = address.toLowerCase()
   const record = shardData[lookupKey] ?? null
 
   if (!record) {
@@ -167,6 +167,7 @@ export function useWalletIndex(
   }
 
   const appsConfig: AppsConfig = appsQuery.data ?? { apps: [] }
+  // oxlint-disable-next-line react/purity -- deliberate: the window ends at the time of this computation
   const summary = summarize(record, meta, appsConfig, Date.now())
 
   return {

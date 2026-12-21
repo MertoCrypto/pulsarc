@@ -90,7 +90,7 @@ export function useDataFreshness(net: 'mainnet' | 'testnet'): UseDataFreshnessRe
   const rows: FreshnessRow[] = entries.map((entry, i) => {
     const result = results[i]
     if (!result || result.isLoading || result.data === undefined) {
-      return { file: entry.file, title: entry.title, state: 'unknown' as FreshState, ageMin: null }
+      return { file: entry.file, title: entry.title, state: 'unknown', ageMin: null }
     }
     const { status, generatedAt } = result.data
     const { state, ageMin } = classify(entry.file, status, generatedAt)

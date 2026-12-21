@@ -129,8 +129,8 @@ test('drops apps with NaN numbers but keeps valid ones', () => {
     },
   })
   assert.ok(snap !== null)
-  assert.ok('good' in snap!.apps, 'good app should be kept')
-  assert.ok(!('bad' in snap!.apps), 'bad app with NaN should be dropped')
+  assert.ok('good' in snap.apps, 'good app should be kept')
+  assert.ok(!('bad' in snap.apps), 'bad app with NaN should be dropped')
 })
 
 test('drops apps with missing window', () => {
@@ -145,14 +145,14 @@ test('drops apps with missing window', () => {
     },
   })
   assert.ok(snap !== null)
-  assert.ok(!('incomplete' in snap!.apps), 'app with missing window should be dropped')
+  assert.ok(!('incomplete' in snap.apps), 'app with missing window should be dropped')
 })
 
 test('accepts mainnet with empty apps (real mainnet case)', () => {
   const snap = parseAppsLatest({ network: 'mainnet', generatedAt: '2026-10-10T00:00:00Z', apps: {} })
   assert.ok(snap !== null)
-  assert.equal(snap!.network, 'mainnet')
-  assert.deepEqual(snap!.apps, {})
+  assert.equal(snap.network, 'mainnet')
+  assert.deepEqual(snap.apps, {})
 })
 
 // ── getAppWindow ──────────────────────────────────────────────────────────────
@@ -164,7 +164,7 @@ const SNAP = parseAppsLatest(SAMPLE_RAW)!
 test('returns correct stats for known app + window', () => {
   const w = getAppWindow(SNAP, 'usdc', '24h')
   assert.ok(w !== null)
-  assert.equal(w!.txs, 8261)
+  assert.equal(w.txs, 8261)
 })
 
 test('returns null for unknown appId', () => {

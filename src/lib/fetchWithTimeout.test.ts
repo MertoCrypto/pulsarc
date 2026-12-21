@@ -179,7 +179,7 @@ function pass(name: string): void {
 
   assert.ok(capturedSignal !== null, 'signal should have been passed to fake');
   assert.strictEqual(
-    (capturedSignal as AbortSignal).aborted,
+    (capturedSignal).aborted,
     false,
     'signal must NOT be aborted after a clean response',
   );

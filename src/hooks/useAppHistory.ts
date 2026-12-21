@@ -17,6 +17,7 @@ function useAppHistoryArcscan(appId: string, timeRange: TimeRange) {
 
   const result = useMemo(() => {
     if (!sample) return { history: EMPTY, metrics: null as AppMetrics | null }
+    // oxlint-disable-next-line react/purity -- deliberate: the window ends at the time of this computation
     const now = Date.now()
     return {
       history: buildHistory([sample], RANGE_MS[timeRange], now),
@@ -44,7 +45,7 @@ function useCompareHistoryArcscan(apps: ArcApp[], timeRange: TimeRange) {
     const samples = queries.flatMap(q => (q.data ? [q.data] : []))
     return {
       history: samples.length ? buildHistory(samples, RANGE_MS[timeRange], now) : EMPTY,
-      metrics: Object.fromEntries(samples.map(sm => [sm.appId, computeMetrics(sm, RANGE_MS[timeRange], now)])) as Record<string, AppMetrics>,
+      metrics: Object.fromEntries(samples.map(sm => [sm.appId, computeMetrics(sm, RANGE_MS[timeRange], now)])),
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stamp, timeRange])

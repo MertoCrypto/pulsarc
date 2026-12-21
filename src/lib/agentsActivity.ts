@@ -84,8 +84,8 @@ export function parseAgentsActivity(raw: unknown): AgentsActivity | null {
   if (!isFiniteNonNegInt(r.agentsOfOwnersWithoutTx)) return null
 
   // Cross-field constraints
-  if ((r.ownersMeasured as number) > (r.owners as number)) return null
-  if ((r.ownersWithTx as number) > (r.ownersMeasured as number)) return null
+  if ((r.ownersMeasured) > (r.owners)) return null
+  if ((r.ownersWithTx) > (r.ownersMeasured)) return null
 
   // top: must be an array; bad entries are dropped
   const top: AgentsActivity['top'] = []
@@ -114,10 +114,10 @@ export function parseAgentsActivity(raw: unknown): AgentsActivity | null {
 
       top.push({
         owner: e.owner,
-        agents: e.agents as number,
-        txCount: e.txCount as number,
-        usdc: e.usdc as number,
-        firstId: e.firstId as number,
+        agents: e.agents,
+        txCount: e.txCount,
+        usdc: e.usdc,
+        firstId: e.firstId,
         names,
       })
     }
@@ -126,13 +126,13 @@ export function parseAgentsActivity(raw: unknown): AgentsActivity | null {
   return {
     network: r.network,
     generatedAt: r.generatedAt,
-    totalAgents: r.totalAgents as number,
-    owners: r.owners as number,
-    ownersMeasured: r.ownersMeasured as number,
-    agentsMeasured: r.agentsMeasured as number,
-    ownersWithTx: r.ownersWithTx as number,
-    ownersWithUsdc: r.ownersWithUsdc as number,
-    agentsOfOwnersWithoutTx: r.agentsOfOwnersWithoutTx as number,
+    totalAgents: r.totalAgents,
+    owners: r.owners,
+    ownersMeasured: r.ownersMeasured,
+    agentsMeasured: r.agentsMeasured,
+    ownersWithTx: r.ownersWithTx,
+    ownersWithUsdc: r.ownersWithUsdc,
+    agentsOfOwnersWithoutTx: r.agentsOfOwnersWithoutTx,
     top,
   }
 }

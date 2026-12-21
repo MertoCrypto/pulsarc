@@ -105,11 +105,11 @@ test('mainnet sample: top has 25 entries', () => {
 })
 
 test('mainnet sample: top[0] owner correct', () => {
-  assert.equal(mainnet!.top[0]!.owner, '0x26bd491560b5175ee8bd1da4998fe260ffc413c9')
+  assert.equal(mainnet!.top[0].owner, '0x26bd491560b5175ee8bd1da4998fe260ffc413c9')
 })
 
 test('mainnet sample: top[0] names correct (already <= 3)', () => {
-  assert.deepEqual(mainnet!.top[0]!.names, ['Eve'])
+  assert.deepEqual(mainnet!.top[0].names, ['Eve'])
 })
 
 test('testnet sample parses to non-null', () => {
@@ -129,7 +129,7 @@ test('testnet sample: correct ownersMeasured', () => {
 })
 
 test('testnet sample: top[2] owner correct', () => {
-  assert.equal(testnet!.top[2]!.owner, '0x560829bcb0949c21ab736925b2b38d3532765728')
+  assert.equal(testnet!.top[2].owner, '0x560829bcb0949c21ab736925b2b38d3532765728')
 })
 
 // ---------------------------------------------------------------------------
@@ -239,8 +239,8 @@ test('drops entry with uppercase owner hex', () => {
   })
   // Bad entry dropped; valid ones kept in order
   assert.equal(doc!.top.length, 2)
-  assert.equal(doc!.top[0]!.owner, VALID_ENTRY.owner)
-  assert.equal(doc!.top[1]!.owner, VALID_ENTRY2.owner)
+  assert.equal(doc!.top[0].owner, VALID_ENTRY.owner)
+  assert.equal(doc!.top[1].owner, VALID_ENTRY2.owner)
 })
 
 test('drops entry with negative agents', () => {
@@ -256,8 +256,8 @@ test('drops entry with negative agents', () => {
     ],
   })
   assert.equal(doc!.top.length, 2)
-  assert.equal(doc!.top[0]!.owner, VALID_ENTRY.owner)
-  assert.equal(doc!.top[1]!.owner, VALID_ENTRY2.owner)
+  assert.equal(doc!.top[0].owner, VALID_ENTRY.owner)
+  assert.equal(doc!.top[1].owner, VALID_ENTRY2.owner)
 })
 
 test('drops entry with missing names array', () => {
@@ -284,7 +284,7 @@ test('cuts names to 60 chars', () => {
     agentsOfOwnersWithoutTx: 0,
     top: [{ ...VALID_ENTRY, names: [longName] }],
   })
-  assert.equal(doc!.top[0]!.names[0]!.length, 60)
+  assert.equal(doc!.top[0].names[0].length, 60)
 })
 
 test('strips control characters from names', () => {
@@ -296,7 +296,7 @@ test('strips control characters from names', () => {
     agentsOfOwnersWithoutTx: 0,
     top: [{ ...VALID_ENTRY, names: [nameWithCtrl] }],
   })
-  assert.equal(doc!.top[0]!.names[0], 'HelloWorld!')
+  assert.equal(doc!.top[0].names[0], 'HelloWorld!')
 })
 
 test('caps names array at 3 entries', () => {
@@ -307,8 +307,8 @@ test('caps names array at 3 entries', () => {
     agentsOfOwnersWithoutTx: 0,
     top: [{ ...VALID_ENTRY, names: ['A', 'B', 'C', 'D', 'E'] }],
   })
-  assert.equal(doc!.top[0]!.names.length, 3)
-  assert.deepEqual(doc!.top[0]!.names, ['A', 'B', 'C'])
+  assert.equal(doc!.top[0].names.length, 3)
+  assert.deepEqual(doc!.top[0].names, ['A', 'B', 'C'])
 })
 
 test('drops non-string items in names array', () => {
@@ -319,7 +319,7 @@ test('drops non-string items in names array', () => {
     agentsOfOwnersWithoutTx: 0,
     top: [{ ...VALID_ENTRY, names: ['Alice', 42, 'Bob'] }],
   })
-  assert.deepEqual(doc!.top[0]!.names, ['Alice', 'Bob'])
+  assert.deepEqual(doc!.top[0].names, ['Alice', 'Bob'])
 })
 
 // ---------------------------------------------------------------------------
@@ -525,7 +525,7 @@ if (failed > 0) {
     agentsMeasured: 10, ownersWithTx: 2, ownersWithUsdc: 1, agentsOfOwnersWithoutTx: 0, top: [],
   })
   assert.ok(doc)
-  assert.equal(summarize(doc!).idleLine, null)
+  assert.equal(summarize(doc).idleLine, null)
   console.log('summarize: idleLine hidden when nobody is idle: OK')
 }
 

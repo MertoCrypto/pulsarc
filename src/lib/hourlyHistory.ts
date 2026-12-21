@@ -92,7 +92,7 @@ function hoursInWindow(
     if (f == null || typeof f !== 'object') continue
     for (const [k, v] of Object.entries(f)) {
       if (/^\d{4}-\d{2}-\d{2}T\d{2}$/.test(k) && v != null && typeof v === 'object') {
-        merged[k] = v as HourlyHour
+        merged[k] = v
       }
     }
   }
@@ -166,8 +166,8 @@ export function buildHourlyHistory(
 
   // Cast HistoryPointLike[] → HistoryPoint[] (fields are identical).
   const history: History = {
-    perApp: rawHistory.perApp as Record<string, HistoryPoint[]>,
-    total:  rawHistory.total  as HistoryPoint[],
+    perApp: rawHistory.perApp,
+    total:  rawHistory.total,
     coveredMs: rawHistory.coveredMs,
     complete:  rawHistory.complete,
   }

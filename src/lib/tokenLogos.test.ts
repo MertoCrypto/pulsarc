@@ -48,7 +48,7 @@ test('WETH address maps to img with self-hosted src', () => {
   assert.ok(logo !== null, 'WETH should have a logo')
   assert.equal(logo.kind, 'img')
   assert.ok(
-    (logo as { kind: 'img'; src: string }).src.startsWith('/portal-assets/tokens/'),
+    (logo).src.startsWith('/portal-assets/tokens/'),
     'WETH img src must be under /portal-assets/tokens/'
   )
 })
@@ -76,7 +76,7 @@ test('every { kind: img } src filename is a real file under public/portal-assets
     const logo = getTokenLogo(addr)
     if (logo === null || logo.kind !== 'img') continue
     // src is like /portal-assets/tokens/weth.svg → filename is last segment
-    const parts = (logo as { kind: 'img'; src: string }).src.split('/')
+    const parts = (logo).src.split('/')
     const filename = parts[parts.length - 1]
     assert.ok(
       SELF_HOSTED_FILENAMES.has(filename),

@@ -222,8 +222,8 @@ test('topPairs groups by sender>target, A>B and B>A counted separately', () => {
   const ba = result.topPairs.find(p => p.sender === '0xB' && p.target === '0xA')
   assert.ok(ab, 'pair A->B should be present')
   assert.ok(ba, 'pair B->A should be present')
-  assert.equal(ab!.count, 3)
-  assert.equal(ba!.count, 2)
+  assert.equal(ab.count, 3)
+  assert.equal(ba.count, 2)
 })
 
 test('topPairs is sorted by count descending and limited to 5 (7 distinct pairs)', () => {

@@ -125,25 +125,25 @@ test('decodes the first sample row correctly', () => {
   const arr = [5, 283, '3fff00000000000000000000000000000000000000000000000000000000000000001', 1200, 36, 0.512, 15230.5, 9800.25, '5', 2, 1]
   const rec = decodeRecord(arr)
   assert.ok(rec !== null)
-  assert.equal(rec!.f, 5)
-  assert.equal(rec!.l, 283)
-  assert.equal(rec!.t, 1200)
-  assert.equal(rec!.x, 36)
-  assert.equal(rec!.e, 0.512)
-  assert.equal(rec!.o, 15230.5)
-  assert.equal(rec!.i, 9800.25)
-  assert.equal(rec!.a, '5')
-  assert.equal(rec!.bo, 2)
-  assert.equal(rec!.bi, 1)
+  assert.equal(rec.f, 5)
+  assert.equal(rec.l, 283)
+  assert.equal(rec.t, 1200)
+  assert.equal(rec.x, 36)
+  assert.equal(rec.e, 0.512)
+  assert.equal(rec.o, 15230.5)
+  assert.equal(rec.i, 9800.25)
+  assert.equal(rec.a, '5')
+  assert.equal(rec.bo, 2)
+  assert.equal(rec.bi, 1)
 })
 
 test('decodes the second sample row (small values)', () => {
   const arr = [250, 252, '7', 3, 0, 0.0021, 0, 12.5, '0', 0, 0]
   const rec = decodeRecord(arr)
   assert.ok(rec !== null)
-  assert.equal(rec!.f, 250)
-  assert.equal(rec!.l, 252)
-  assert.equal(rec!.d, '7')
+  assert.equal(rec.f, 250)
+  assert.equal(rec.l, 252)
+  assert.equal(rec.d, '7')
 })
 
 test('returns null for non-array', () => {
@@ -355,29 +355,29 @@ console.log('\nparseMeta')
 test('parses valid meta', () => {
   const m = parseMeta(SAMPLE_META)
   assert.ok(m !== null)
-  assert.equal(m!.since, 5)
-  assert.equal(m!.through, 283)
-  assert.equal(m!.lite, false)
-  assert.deepEqual(m!.gaps, [])
+  assert.equal(m.since, 5)
+  assert.equal(m.through, 283)
+  assert.equal(m.lite, false)
+  assert.deepEqual(m.gaps, [])
 })
 
 test('parses meta with gaps and lite=true', () => {
   const m = parseMeta(SAMPLE_META_LITE)
   assert.ok(m !== null)
-  assert.equal(m!.lite, true)
-  assert.deepEqual(m!.gaps, [10, 11])
+  assert.equal(m.lite, true)
+  assert.deepEqual(m.gaps, [10, 11])
 })
 
 test('real testnet meta without a lite field parses as not partial', () => {
   const m = parseMeta({ network: 'testnet', version: 1, since: 283, through: 283, gaps: [], walletCount: 38196, updatedAt: '2026-10-12T00:03:43.474Z' })
   assert.ok(m !== null)
-  assert.equal(m!.lite, false)
+  assert.equal(m.lite, false)
 })
 
 test('meta.lite as { from, through } object (backfill) counts as partial', () => {
   const m = parseMeta({ since: 0, through: 283, gaps: [], walletCount: 3, lite: { from: 0, through: 270 } })
   assert.ok(m !== null)
-  assert.equal(m!.lite, true)
+  assert.equal(m.lite, true)
 })
 
 test('returns null for null', () => {
@@ -496,20 +496,20 @@ const BASE11 = [5, 283, '1', 1200, 36, 0.512, 15230.5, 9800.25, '5', 2, 1]
 test('11-element record has no ext key', () => {
   const rec = decodeRecord(BASE11)
   assert.ok(rec !== null)
-  assert.equal('ext' in rec!, false)
+  assert.equal('ext' in rec, false)
 })
 
 test('12-element record carries a validated ext', () => {
   const rec = decodeRecord([...BASE11, { dp: 2, h: [1, 2, 3, 4], tt: 9, ut: ['aabbccdd'], un: [], uc: ['00112233', 'deadbeef'] }])
   assert.ok(rec !== null)
-  assert.deepEqual(rec!.ext, { dp: 2, h: [1, 2, 3, 4], tt: 9, ut: ['aabbccdd'], un: [], uc: ['00112233', 'deadbeef'] })
+  assert.deepEqual(rec.ext, { dp: 2, h: [1, 2, 3, 4], tt: 9, ut: ['aabbccdd'], un: [], uc: ['00112233', 'deadbeef'] })
 })
 
 test('12-element record with null / array / garbage ext still decodes, without ext', () => {
   for (const bad of [null, [], 'x', 7, {}, { dp: -1 }, { h: [1, 2, 3] }, { ut: ['zz'] }]) {
     const rec = decodeRecord([...BASE11, bad])
     assert.ok(rec !== null, String(bad))
-    assert.equal('ext' in rec!, false, JSON.stringify(bad))
+    assert.equal('ext' in rec, false, JSON.stringify(bad))
   }
 })
 

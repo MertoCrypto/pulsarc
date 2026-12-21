@@ -289,7 +289,7 @@ console.log('formatUsdc: unit boundary OK')
 {
   const d = parseBalances({ network: 'testnet', generatedAt: new Date().toISOString(), total: 3, apps: { b: { usdc: 2 }, a: { usdc: 1 } }, series: [] })
   assert.ok(d)
-  const t = topHolders(d!, 8)
+  const t = topHolders(d, 8)
   assert.deepEqual(t.map(x => x.sharePct), [66.7, 33.3])
   console.log('topHolders: one-decimal share OK')
 }

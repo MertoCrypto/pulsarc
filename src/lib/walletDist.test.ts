@@ -262,7 +262,7 @@ assert.equal(percentileOf(txArr, 99999), 100, 'percentileOf: value above q[100] 
   const spread = Array.from({ length: 101 }, (_, i) => i)
   const d2 = parseDist({ net: 'testnet', through: 5, walletCount: 10, metrics: { activeDays: spread, tx: spread, usdcSent: spread, usdcReceived: spread } })
   assert.ok(d2)
-  const lines = describe(d2!, {
+  const lines = describe(d2, {
     activeDays: 5,
     tx: 3,
     usdcSent: 10,
@@ -342,7 +342,7 @@ console.log('walletDist: all tests passed')
   const spread = Array.from({ length: 101 }, (_, i) => i)
   const d = parseDist({ net: 'testnet', through: 5, walletCount: 10, metrics: { activeDays: flat, tx: spread } })
   assert.ok(d)
-  const lines = describe(d!, { activeDays: 1, tx: 50, usdcSent: 0, usdcReceived: 0, partial: false })
+  const lines = describe(d, { activeDays: 1, tx: 50, usdcSent: 0, usdcReceived: 0, partial: false })
   assert.deepEqual(lines.map(l => l.label), ['Transactions sent'])
   console.log('describe: skips metrics without spread: OK')
 }

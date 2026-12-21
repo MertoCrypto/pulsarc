@@ -45,7 +45,7 @@ function makeFakeStorage(initial: Record<string, string> = {}): Storage {
     },
   }
 
-  return store as unknown as Storage
+  return store
 }
 
 /** Snapshot of all key→value pairs in the fake storage. */
@@ -76,7 +76,7 @@ function check(description: string, fn: () => void) {
   })
   ;(globalThis as Record<string, unknown>).localStorage = ls
 
-  await import(('./migrateStorage.ts?case=1') as string)
+  await import(('./migrateStorage.ts?case=1'))
 
   const s = snapshot(ls)
 
@@ -107,7 +107,7 @@ function check(description: string, fn: () => void) {
   })
   ;(globalThis as Record<string, unknown>).localStorage = ls
 
-  await import(('./migrateStorage.ts?case=2') as string)
+  await import(('./migrateStorage.ts?case=2'))
 
   const s = snapshot(ls)
 
@@ -133,7 +133,7 @@ function check(description: string, fn: () => void) {
   })
   ;(globalThis as Record<string, unknown>).localStorage = ls
 
-  await import(('./migrateStorage.ts?case=3') as string)
+  await import(('./migrateStorage.ts?case=3'))
 
   const s = snapshot(ls)
 
@@ -160,7 +160,7 @@ function check(description: string, fn: () => void) {
   })
   ;(globalThis as Record<string, unknown>).localStorage = ls
 
-  await import(('./migrateStorage.ts?case=4') as string)
+  await import(('./migrateStorage.ts?case=4'))
 
   const s = snapshot(ls)
 
@@ -182,7 +182,7 @@ function check(description: string, fn: () => void) {
   const ls = makeFakeStorage({})
   ;(globalThis as Record<string, unknown>).localStorage = ls
 
-  await import(('./migrateStorage.ts?case=5') as string)
+  await import(('./migrateStorage.ts?case=5'))
 
   const s = snapshot(ls)
 
@@ -205,12 +205,12 @@ function check(description: string, fn: () => void) {
     clear(): void {},
   }
   ;(globalThis as Record<string, unknown>).localStorage =
-    brokenStorage as unknown as Storage
+    brokenStorage as unknown
 
   // The module's try/catch must swallow the error from key().
   let threw = false
   try {
-    await import(('./migrateStorage.ts?case=6') as string)
+    await import(('./migrateStorage.ts?case=6'))
   } catch {
     threw = true
   }
@@ -229,7 +229,7 @@ function check(description: string, fn: () => void) {
   })
   ;(globalThis as Record<string, unknown>).localStorage = ls
 
-  await import(('./migrateStorage.ts?case=7') as string)
+  await import(('./migrateStorage.ts?case=7'))
 
   const s = snapshot(ls)
 

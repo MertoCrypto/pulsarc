@@ -20,6 +20,7 @@ export function fetchWithTimeout(
 
   // Reject immediately if the caller's signal is already aborted.
   if (callerSignal !== null && callerSignal.aborted) {
+    // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- reject with the caller's abort reason, like fetch does
     return Promise.reject(callerSignal.reason ?? new DOMException('Aborted', 'AbortError'));
   }
 
@@ -65,6 +66,7 @@ export function fetchWithTimeout(
           reject(timeoutErr);
         } else {
           // Caller signal abort or genuine network error — rethrow unchanged.
+          // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- rethrow the original error unchanged, like fetch does
           reject(err);
         }
       },

@@ -151,13 +151,13 @@ export function parseMeta(raw: unknown): MetaJson | null {
   const gaps: number[] = []
   for (const g of r['gaps'] as unknown[]) {
     if (!isFiniteNonNeg(g)) return null
-    gaps.push(g as number)
+    gaps.push(g)
   }
   return {
-    since: r['since'] as number,
-    through: r['through'] as number,
+    since: r['since'],
+    through: r['through'],
     gaps,
-    walletCount: r['walletCount'] as number,
+    walletCount: r['walletCount'],
     // Indexer writes meta.lite as { from, through } once a log-based history backfill ran, and omits it otherwise.
     // An older boolean form is still accepted.
     lite: liteRaw === true || (typeof liteRaw === 'object' && liteRaw !== null),
@@ -210,17 +210,17 @@ export function decodeRecord(arr: unknown): WalletRecord | null {
   if (!isFiniteNonNeg(bi)) return null
   const ext = arr.length === 12 ? decodeExt(arr[11]) : undefined
   return {
-    f: f as number,
-    l: l as number,
-    d: d as string,
-    t: t as number,
-    x: x as number,
-    e: e as number,
-    o: o as number,
-    i: i as number,
-    a: a as string,
-    bo: bo as number,
-    bi: bi as number,
+    f: f,
+    l: l,
+    d: d,
+    t: t,
+    x: x,
+    e: e,
+    o: o,
+    i: i,
+    a: a,
+    bo: bo,
+    bi: bi,
     ...(ext ? { ext } : {}),
   }
 }

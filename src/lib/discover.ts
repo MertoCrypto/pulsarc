@@ -59,10 +59,10 @@ function parseDiscoverContract(raw: unknown): DiscoverContract | null {
   if (typeof r['address'] !== 'string') return null
   if (!isFiniteNum(r['txs']) || !isFiniteNum(r['walletHours']) || !isFiniteNum(r['fees'])) return null
   return {
-    address: (r['address'] as string).toLowerCase(),
-    txs: r['txs'] as number,
-    walletHours: r['walletHours'] as number,
-    fees: r['fees'] as number,
+    address: (r['address']).toLowerCase(),
+    txs: r['txs'],
+    walletHours: r['walletHours'],
+    fees: r['fees'],
   }
 }
 
@@ -92,7 +92,7 @@ export function parseDiscover(json: unknown): DiscoverSnapshot | null {
       if (c) contracts.push(c)
     }
 
-    return { network: network as 'mainnet' | 'testnet', generatedAt, contracts }
+    return { network: network, generatedAt, contracts }
   } catch {
     return null
   }

@@ -75,7 +75,7 @@ export function useWalletBalances(
               functionName: 'decimals',
             }),
           ])
-          return { id: token.id, raw: raw as bigint, decimals: decimals as number }
+          return { id: token.id, raw: raw, decimals: decimals }
         }),
       )
 

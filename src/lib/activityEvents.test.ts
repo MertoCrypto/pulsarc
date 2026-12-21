@@ -176,7 +176,7 @@ check(
 // ── usd: anchor.usd falsy (undefined) -> null ────────────────────────────────
 check(
   'usd is null when anchor.usd is undefined',
-  transferToEvent({ address: ANCHOR_ADDR } as { address: string; usd: undefined }, {
+  transferToEvent({ address: ANCHOR_ADDR }, {
     timestamp:        ISO_TS,
     transaction_hash: '0xhash',
     from: { hash: FROM_ADDR },

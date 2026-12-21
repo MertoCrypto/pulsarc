@@ -49,7 +49,7 @@ function parseSkipped(raw: unknown): [number, number][] {
   const out: [number, number][] = []
   for (const item of raw) {
     if (Array.isArray(item) && item.length >= 2 && isFiniteNum(item[0]) && isFiniteNum(item[1])) {
-      out.push([item[0] as number, item[1] as number])
+      out.push([item[0], item[1]])
     }
   }
   return out
@@ -86,10 +86,10 @@ export function parseState(json: unknown): IndexerState | null {
     const skipped = parseSkipped(raw['skipped'])
 
     return {
-      next: next as number,
-      tip: tip as number,
-      network: network as 'mainnet' | 'testnet',
-      chainId: chainId as number,
+      next: next,
+      tip: tip,
+      network: network,
+      chainId: chainId,
       openHour: openHourVal,
       openHourStart: openHourStartVal,
       skipped,

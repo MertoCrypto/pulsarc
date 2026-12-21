@@ -77,7 +77,7 @@ function t(label: string, actual: unknown, expected: unknown): void
 function t(label: string, fnOrActual: unknown, expected: unknown = SYNC_SENTINEL): void {
   if (expected === SYNC_SENTINEL) {
     // async / thunk form
-    all.push(check(label, fnOrActual as () => unknown))
+    all.push(check(label, fnOrActual))
   } else {
     // sync value form
     all.push(check(label, fnOrActual, expected))

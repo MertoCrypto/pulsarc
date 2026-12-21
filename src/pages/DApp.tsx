@@ -54,6 +54,7 @@ export function DApp() {
 
   const { levels, flagged } = useWalletLevels(topWallets.map(([a]) => a))
   const metrics = useMemo(
+    // oxlint-disable-next-line react/purity -- deliberate: the window ends at the time of this computation
     () => (sample && hideAutomated ? computeMetrics(sample, RANGE_MS[timeRange], Date.now(), flagged) : rawMetrics),
     [sample, hideAutomated, flagged, timeRange, rawMetrics],
   )

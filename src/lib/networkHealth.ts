@@ -87,12 +87,12 @@ function parseWindow(raw: unknown): IndexedWindow | null {
   if (!isFiniteNum(r['txs']) || !isFiniteNum(r['failed']) || !isFiniteNum(r['fees'])) return null
   if (!isFiniteNum(r['hours']) || !isFiniteNum(r['blocks']) || !isFiniteNum(r['walletHours'])) return null
   const win: IndexedWindow = {
-    hours: r['hours'] as number,
-    blocks: r['blocks'] as number,
-    txs: r['txs'] as number,
-    failed: r['failed'] as number,
-    fees: r['fees'] as number,
-    walletHours: r['walletHours'] as number,
+    hours: r['hours'],
+    blocks: r['blocks'],
+    txs: r['txs'],
+    failed: r['failed'],
+    fees: r['fees'],
+    walletHours: r['walletHours'],
     top: Array.isArray(r['top']) ? r['top'] : [],
   }
   for (const key of WINDOW_OPTIONAL_KEYS) {
@@ -110,15 +110,15 @@ function parseSeriesPoint(raw: unknown): SeriesPoint | null {
   if (!isFiniteNum(r['txs']) || !isFiniteNum(r['failed']) || !isFiniteNum(r['fees'])) return null
   if (!isFiniteNum(r['wallets']) || !isFiniteNum(r['blocks'])) return null
   const pt: SeriesPoint = {
-    hour: r['hour'] as string,
-    txs: r['txs'] as number,
-    failed: r['failed'] as number,
-    fees: r['fees'] as number,
-    wallets: r['wallets'] as number,
-    blocks: r['blocks'] as number,
+    hour: r['hour'],
+    txs: r['txs'],
+    failed: r['failed'],
+    fees: r['fees'],
+    wallets: r['wallets'],
+    blocks: r['blocks'],
   }
-  if (isFiniteNum(r['aa'])) pt.aa = r['aa'] as number
-  if (isFiniteNum(r['aaTx'])) pt.aaTx = r['aaTx'] as number
+  if (isFiniteNum(r['aa'])) pt.aa = r['aa']
+  if (isFiniteNum(r['aaTx'])) pt.aaTx = r['aaTx']
   return pt
 }
 
@@ -158,7 +158,7 @@ export function parseLatest(json: unknown): LatestSnapshot | null {
     }
 
     return {
-      network: network as 'mainnet' | 'testnet',
+      network: network,
       generatedAt,
       windows: { '1h': w1h, '24h': w24h, '7d': w7d },
       series,

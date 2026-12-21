@@ -266,7 +266,7 @@ console.log('\n--- 11. slice to top 10 ---')
   const txs: Tx[] = []
   const anchors: string[] = []
   for (let i = 0; i < 12; i++) {
-    const addr = `0x${'0'.repeat(39)}${(i + 1).toString(16).padStart(1, '0')}` as string
+    const addr = `0x${'0'.repeat(39)}${(i + 1).toString(16).padStart(1, '0')}`
     anchors.push(addr)
     apps.push(fakeApp(`bulk${i}`, [{ address: addr }]))
     for (let j = 0; j <= i; j++) {

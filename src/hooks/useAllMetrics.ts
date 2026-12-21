@@ -125,12 +125,12 @@ export function useAllMetrics(
           return l ? [{ app, metrics: lifetimeMetrics(l) }] : []
         }
         const sample = loadedSamples[i]
-        return sample ? [{ app, metrics: computeMetrics(sample, RANK_RANGE_MS[timeRange as Exclude<RankRange, 'all'>], now) }] : []
+        return sample ? [{ app, metrics: computeMetrics(sample, RANK_RANGE_MS[timeRange], now) }] : []
       })
     }
 
     const { items: visible, ranksAll } = rankApps(scored, sortKey, { kind: opts.kind, category: categoryFilter }, rankUsable?.ranks ?? null)
-    return { items: visible as RankedApp[], ranksAll }
+    return { items: visible, ranksAll }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stamp, timeRange, sortKey, categoryFilter, opts.kind, usable])
 

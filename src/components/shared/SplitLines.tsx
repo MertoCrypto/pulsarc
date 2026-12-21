@@ -26,6 +26,7 @@ export function SplitLines({ lines, as = 'h2', className, delay = 0, stagger = 0
 
   return createElement(
     as,
+    // oxlint-disable-next-line react/refs -- the ref is passed to the element, not read during render
     { ref, className, 'aria-label': lines.map(l => l.text).join(' ') },
     lines.map((line, li) => (
       <span key={li} className={`block ${line.className ?? ''}`} aria-hidden>

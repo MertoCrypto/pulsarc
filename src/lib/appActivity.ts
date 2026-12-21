@@ -78,11 +78,11 @@ export async function lifetimeOf(app: ArcApp, priority = 0): Promise<AppLifetime
   for (const a of app.anchors) {
     const bal = arcscan<{ coin_balance: string | null }>(`/addresses/${a.address}`, undefined, { priority, timeoutMs: 6000, attempts: 1 }).then(r => scaled(r.coin_balance, 18)).catch(() => 0)
     if (a.kind === 'token') {
-      const c = await arcscan<{ transfers_count?: string; token_holders_count?: string }>(`/tokens/${a.address}/counters`, undefined, priority).catch(() => ({}) as { transfers_count?: string; token_holders_count?: string })
+      const c = await arcscan<{ transfers_count?: string; token_holders_count?: string }>(`/tokens/${a.address}/counters`, undefined, priority).catch((): { transfers_count?: string; token_holders_count?: string } => ({}))
       txCount += count(c.transfers_count)
       holders = Math.max(holders ?? 0, count(c.token_holders_count))
     } else {
-      const c = await arcscan<{ transactions_count?: string }>(`/addresses/${a.address}/counters`, undefined, priority).catch(() => ({}) as { transactions_count?: string })
+      const c = await arcscan<{ transactions_count?: string }>(`/addresses/${a.address}/counters`, undefined, priority).catch((): { transactions_count?: string } => ({}))
       txCount += count(c.transactions_count)
     }
     tvl += await bal

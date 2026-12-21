@@ -58,7 +58,7 @@ export function parseBalances(raw: unknown): BalancesDoc | null {
     if (val === null || typeof val !== 'object' || Array.isArray(val)) continue
     const entry = val as Record<string, unknown>
     if (!isFiniteNonNeg(entry.usdc)) continue
-    apps.push({ id, usdc: entry.usdc as number })
+    apps.push({ id, usdc: entry.usdc })
   }
 
   if (apps.length === 0) return null
@@ -71,14 +71,14 @@ export function parseBalances(raw: unknown): BalancesDoc | null {
       const s = item as Record<string, unknown>
       if (typeof s.hour !== 'string' || !HOUR_RE.test(s.hour)) continue
       if (!isFiniteNonNeg(s.total)) continue
-      series.push({ hour: s.hour, total: s.total as number })
+      series.push({ hour: s.hour, total: s.total })
     }
   }
 
   return {
     network: r.network,
     generatedAt: r.generatedAt,
-    total: r.total as number,
+    total: r.total,
     apps,
     series,
   }

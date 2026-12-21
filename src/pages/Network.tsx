@@ -78,7 +78,7 @@ function TestnetFlows() {
             <Reveal className="grid grid-cols-2 gap-4 xl:grid-cols-4">
               <StatCard label="Sent out of Arc" value={bridge.data.outUsdc} format={n => `$${compact(n, 2)}`} subValue={`${bridge.data.outCount} burns`} icon={ArrowUpRight} />
               <StatCard label="Received on Arc" value={bridge.data.inUsdc} format={n => `$${compact(n, 2)}`} subValue={`${bridge.data.inCount} mints`} icon={ArrowDownLeft} />
-              <StatCard label="Net flow" value={netFlow(bridge.data.inUsdc, bridge.data.outUsdc).amount} format={n => `${netFlow(bridge.data!.inUsdc, bridge.data!.outUsdc).incoming ? '+' : '−'}$${compact(n, 2)}`} subValue={netFlow(bridge.data.inUsdc, bridge.data.outUsdc).incoming ? 'more came in than left' : 'more left than came in'} icon={Layers} />
+              <StatCard label="Net flow" value={netFlow(bridge.data.inUsdc, bridge.data.outUsdc).amount} format={n => `${netFlow(bridge.data.inUsdc, bridge.data.outUsdc).incoming ? '+' : '−'}$${compact(n, 2)}`} subValue={netFlow(bridge.data.inUsdc, bridge.data.outUsdc).incoming ? 'more came in than left' : 'more left than came in'} icon={Layers} />
               <StatCard label="Bridge fees" value={bridge.data.feesUsdc} format={n => `$${n.toFixed(2)}`} subValue="collected on inbound mints" icon={Receipt} />
             </Reveal>
 
@@ -93,7 +93,7 @@ function TestnetFlows() {
                         <span className="text-sm tabular-nums text-[var(--muted)]">${compact(d.usdc, 2)} · {d.count}×</span>
                       </div>
                       <div className="h-px w-full bg-[var(--line)]">
-                        <div className="h-px bg-[var(--periwinkle)]" style={{ width: `${(d.usdc / bridge.data!.byDestination[0].usdc) * 100}%`, opacity: Math.max(0.35, 1 - i * 0.14) }} />
+                        <div className="h-px bg-[var(--periwinkle)]" style={{ width: `${(d.usdc / bridge.data.byDestination[0].usdc) * 100}%`, opacity: Math.max(0.35, 1 - i * 0.14) }} />
                       </div>
                     </li>
                   ))}
@@ -663,6 +663,7 @@ function NetworkHealthSection({ netKey }: { netKey: 'testnet' | 'mainnet' }) {
                 />
                 <Tooltip
                   contentStyle={{ background: '#10213b', border: '1px solid rgba(170,196,234,0.28)', borderRadius: 12, color: '#eaf1fb' }}
+                  // oxlint-disable-next-line typescript/no-base-to-string -- chart labels are strings
                   labelFormatter={v => String(v)}
                   formatter={(v) => [v !== null ? `${Number(v).toFixed(2)}%` : '—', 'success rate']}
                 />
@@ -778,6 +779,7 @@ function MainnetIndexed() {
         </ul>
       </Reveal>
       <p className="mt-4 text-sm text-[var(--faint)]">
+        {/* oxlint-disable-next-line react/purity -- deliberate: "minutes ago" is measured at render */}
         Counted from every block by Pulsarc's own indexer, about {minutesAgo(Date.now(), data.generatedAt)} minutes ago.
         {covered ? ' The indexer is still catching up, so this window is not complete yet.' : ''} Wallet-hours add up the distinct wallets seen in each hour, so one wallet active for 3 hours counts 3 times. Names come from the contracts themselves or a short list of well-known ones; unnamed contracts show their address.
       </p>

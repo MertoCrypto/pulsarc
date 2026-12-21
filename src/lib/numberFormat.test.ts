@@ -50,7 +50,7 @@ eq("scaled('123456789', 6) === 123.456789", scaled('123456789', 6), 123.456789)
 eq("scaled('5', 18) === 5e-18", scaled('5', 18), 5e-18)
 
 // decimals as a string '6' -> same as numeric 6
-eq("scaled('1000000', '6') === 1", scaled('1000000', '6' as unknown as number), 1)
+eq("scaled('1000000', '6') === 1", scaled('1000000', '6'), 1)
 
 // decimals null -> treated as 0; raw '42' -> 42
 // d = Number(null ?? 0) = 0; padStart(1,'0') = '42' (len 2 >= 1); whole = s.slice(0,2) = '42'
@@ -61,7 +61,7 @@ eq("scaled('42', null) === 42", scaled('42', null), 42)
 eq("scaled('42', undefined) === 42", scaled('42', undefined), 42)
 
 // decimals NaN-like ('abc') -> !Number.isFinite(NaN) -> 0
-eq("scaled('42', 'abc') === 0", scaled('42', 'abc' as unknown as number), 0)
+eq("scaled('42', 'abc') === 0", scaled('42', 'abc'), 0)
 
 // 18-decimal USDC-style '1500000000000000000' -> 1.5
 // len 19 = d+1=19, no padding; whole = s.slice(0,1) = '1'; frac = s.slice(1) = '500000000000000000'

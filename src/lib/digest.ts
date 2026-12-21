@@ -103,7 +103,7 @@ export function parseDigest(json: unknown): DigestSnap | null {
       if (!isFiniteNum(hoursHeld) || !isFiniteNum(hoursNeeded)) return null
       return {
         status: 'warming-up',
-        network: network as 'mainnet' | 'testnet',
+        network: network,
         generatedAt,
         readyAt: typeof readyAt === 'string' ? readyAt : null,
         hoursHeld,
@@ -131,7 +131,7 @@ export function parseDigest(json: unknown): DigestSnap | null {
 
       return {
         status: 'ok',
-        network: network as 'mainnet' | 'testnet',
+        network: network,
         generatedAt,
         from,
         to,

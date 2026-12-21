@@ -158,7 +158,7 @@ function col(overrides: Partial<NftCollection> = {}): NftCollection {
   const huge = '115792089237316195423570985008687907853269984665640564039457584007913129639935'
   const r = toNftCollection(raw({ total_supply: huge }), 'ERC-721')
   assert.ok(typeof r.items === 'number', 'items: huge supply -> typeof number')
-  assert.ok((r.items as number) > 1e70, 'items: huge supply > 1e70')
+  assert.ok((r.items) > 1e70, 'items: huge supply > 1e70')
 }
 
 // ---------------------------------------------------------------------------

@@ -277,7 +277,7 @@ function ShareCardPanel({ address, net, summary, apps, coverage }: ShareCardPane
     setIsDownloading(true)
     setPngError(null)
     try {
-      const dataUrl = await svgToPngDataUrl(svgEl as SVGSVGElement)
+      const dataUrl = await svgToPngDataUrl(svgEl)
       triggerDownload(dataUrl, downloadFileName('wallet-card', net, new Date(), 'png'))
     } catch (err) {
       setPngError(err instanceof Error ? err.message : 'PNG export failed.')

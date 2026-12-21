@@ -33,7 +33,7 @@ export function useIndexerState(net: 'mainnet' | 'testnet') {
         try {
           const metaJson = (await metaRes.json()) as Record<string, unknown>
           if (typeof metaJson['coverageHours'] === 'number') {
-            meta = { coverageHours: metaJson['coverageHours'] as number }
+            meta = { coverageHours: metaJson['coverageHours'] }
           }
         } catch {
           // meta is optional
