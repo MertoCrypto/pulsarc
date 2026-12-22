@@ -15,5 +15,6 @@ jobs:
         with:
           node-version: 22
       - run: npm install --legacy-peer-deps --no-audit --no-fund
+      - run: bash scripts/check.sh
       - run: npm test
       - run: npm run build
